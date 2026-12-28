@@ -55,6 +55,3 @@ O catálogo em src/assets/cidades/fotos.json associa fotos a municípios pelo c�
 
 Cada indicador tem período e cobertura próprios. Preços do FipeZAP estão disponíveis para uma parte dos municípios. Clima e outros indicadores também podem estar ausentes. A documentação dos campos e das fontes fica nos notebooks e no dicionário de indicadores mantido no projeto de publicação.
 
-## Créditos
-
-Desenvolvido por Maykon Willian Dias. As fontes de dados e as imagens permanecem atribuídas aos respectivos autores e provedores.
