@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Onde devo morar? · Compare cidades brasileiras</title>
+    <link rel="stylesheet" href="/painel.css" />
+    <script
+      src="/painel.js"
+      defer
+      onerror="window.addEventListener('load',()=>document.getElementById('aviso').hidden=false)"
+    ></script>
+  </head>
+  <body id="inicio">
+    <p hidden id="aviso">
+      Não foi possível carregar o painel. Atualize a página para tentar novamente.
+    </p>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      style="position: absolute; width: 0; height: 0"
+      aria-hidden="true"
+    >
+      <filter id="noite" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -5 -3 -1 8.13 0" />
+      </filter>
+      <symbol id="ico-home" viewBox="0 0 24 24"><path d="M2 11 12 2l10 9M4 10v11h6v-7h4v7h6V10" /></symbol>
+      <symbol id="ico-moon" viewBox="0 0 24 24">
+        <path d="M20.8 14a9.4 9.4 0 0 1-11-11A9.5 9.5 0 1 0 20.8 14Z" />
+      </symbol>
+      <symbol id="ico-sun" viewBox="0 0 24 24">
+        <path
+          d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"
+        />
+      </symbol>
+      <symbol id="ico-pin" viewBox="0 0 24 24">
+        <path
+          d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0"
+        />
+      </symbol>
+      <symbol id="ico-tune" viewBox="0 0 24 24">
+        <path
+          d="M2 5h10m5 0h5M2 12h3m5 0h12M2 19h11m5 0h4M17 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M10 12a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M18 19a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0"
+        />
+      </symbol>
+      <symbol id="ico-chart" viewBox="0 0 24 24"><path d="M3 21V11h4v10zm7 0V3h4v18zm7 0V7h4v14z" /></symbol>
+      <symbol id="ico-filter" viewBox="0 0 24 24"><path d="M2 5h20M6 12h12m-8 7h4" /></symbol>
+      <symbol id="ico-info" viewBox="0 0 24 24">
+        <path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 11v6M12 7h.01" />
+      </symbol>
+      <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+      <symbol id="ico-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+      <symbol id="ico-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6" /></symbol>
+      <symbol id="ico-search" viewBox="0 0 24 24">
+        <path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6" />
+      </symbol>
+      <symbol id="ico-reset" viewBox="0 0 24 24">
+        <path d="M3 11a9 9 0 0 1 15-6l2 3m0-5v5h-5M21 13a9 9 0 0 1-15 6l-2-3m0 5v-5h5" />
+      </symbol>
+      <symbol id="ico-shield" viewBox="0 0 24 24">
+        <path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6ZM12 10v4m2-4a2 2 0 1 1-4 0 2 2 0 1 1 4 0" />
+      </symbol>
+      <symbol id="ico-calc" viewBox="0 0 24 24">
+        <path d="M5 2h14v20H5zM8 5h8v4H8zM8 13h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1m4 0h.1" />
+      </symbol>
+      <symbol id="ico-people" viewBox="0 0 24 24">
+        <path
+          d="M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2zM17 5a3 3 0 0 1 0 6m2 4q3 1 3 5"
+        />
+      </symbol>
+      <symbol id="ico-calendar" viewBox="0 0 24 24">
+        <path d="M3 5h18v16H3zM7 2v6m10-6v6M3 10h18M8 15h1m4 0h1" />
+      </symbol>
+      <symbol id="ico-percent" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M10 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M20 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0" />
+      </symbol>
+      <symbol id="ico-money" viewBox="0 0 24 24">
+        <path d="M4 6a8 3.5 0 1 1 16 0 8 3.5 0 1 1-16 0v12a8 3.5 0 0 0 16 0V6m0 6a8 3.5 0 0 1-16 0" />
+      </symbol>
+      <symbol id="ico-drop" viewBox="0 0 24 24">
+        <path d="M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13Z" />
+      </symbol>
+      <symbol id="ico-book" viewBox="0 0 24 24">
+        <path d="M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1zM12 6v14" />
+      </symbol>
+      <symbol id="ico-bed" viewBox="0 0 24 24">
+        <path d="M3 5v16M21 21v-9q0-3-3-3h-6v6M3 15h18M9 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0" />
+      </symbol>
+      <symbol id="ico-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></symbol>
+    </svg>
+    <header>
+      <div class="navbox">
+        <a href="#inicio" class="brand">
+          <svg class="i-home" aria-hidden="true"><use href="#ico-home" /></svg>
+          Onde devo morar?
+        </a>
+        <nav id="links">
+          <a href="#inicio">Início</a>
+          <button data-dialog="como">Como funciona</button>
+          <button data-dialog="dados">Dados</button>
+          <button data-dialog="sobre">Sobre</button>
+        </nav>
+        <div id="buscaDireta" role="search" aria-label="Consulta individual">
+          <input
+            id="cidade"
+            type="search"
+            autocomplete="off"
+            placeholder="Buscar uma cidade"
+            aria-label="Buscar uma cidade"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-controls="sugestoes"
+            aria-expanded="false"
+            enterkeyhint="search"
+            disabled
+          />
+          <button id="abrirCidade" aria-label="Consultar cidade" disabled>
+            <svg aria-hidden="true"><use href="#ico-search" /></svg>
+          </button>
+          <div id="opcoesCidade" hidden>
+            <div id="avisoCidade" role="status"></div>
+            <div id="sugestoes" role="listbox" aria-label="Municípios"></div>
+          </div>
+        </div>
+        <button id="tema" aria-label="Alternar tema" aria-pressed="false">
+          <svg class="i-moon" aria-hidden="true"><use href="#ico-moon" /></svg>
+        </button>
+        <button id="menu" aria-label="Abrir navegação" aria-expanded="false" aria-controls="links">
+          <svg class="i-menu" aria-hidden="true"><use href="#ico-menu" /></svg>
+        </button>
+      </div>
+    </header>
+    <div class="hero">
+      <div class="intro">
+        <h1>Onde devo morar?</h1>
+        <p>Veja sugestões agora ou ajuste só o que importa para você.</p>
+        <div class="benefits">
+          <span>
+            <svg class="i-pin" aria-hidden="true"><use href="#ico-pin" /></svg>
+            Compare municípios
+            <br />
+            do Brasil
+          </span>
+          <span>
+            <svg class="i-tune" aria-hidden="true"><use href="#ico-tune" /></svg>
+            Use apenas os
+            <br />
+            filtros que quiser
+          </span>
+          <span>
+            <svg class="i-chart" aria-hidden="true"><use href="#ico-chart" /></svg>
+            Descubra cidades
+            <br />
+            que combinam com seu perfil
+          </span>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true"></div>
+    </div>
+    <main>
+      <form id="profile" autocomplete="off">
+        <h2>
+          <button type="button" id="mobileFilters" aria-controls="fields" aria-expanded="true">
+            <svg class="i-filter" aria-hidden="true"><use href="#ico-filter" /></svg>
+            Filtros
+            <svg class="i-chev" aria-hidden="true"><use href="#ico-chev" /></svg>
+          </button>
+        </h2>
+        <div id="fields">
+          <label class="mode">
+            Como quer buscar?
+            <select id="mode">
+              <option value="ideal">Melhores para meu perfil</option>
+              <option value="lista">Todas que atendem aos filtros</option>
+              <option value="similar">Parecidas com outra cidade</option>
+            </select>
+          </label>
+          <div hidden id="refBox">
+            <label>
+              Cidade de referência
+              <input id="ref" list="cities" placeholder="Digite e escolha na lista" />
+            </label>
+            <datalist id="cities"></datalist>
+            <small>As sugestões seguem as notas da referência, inclusive as mais baixas.</small>
+          </div>
+          <details open id="moradia">
+            <summary>
+              <svg class="i-home" aria-hidden="true"><use href="#ico-home" /></svg>
+              Salário e moradia
+              <svg class="i-chev" aria-hidden="true"><use href="#ico-chev" /></svg>
+            </summary>
+            <label>
+              Salário líquido mensal (opcional)
+              <input
+                id="salario"
+                type="text"
+                inputmode="decimal"
+                placeholder="R$ 5.000,00"
+                maxlength="24"
+                aria-describedby="avisoRenda"
+              />
+            </label>
+            <div class="two">
+              <label>
+                Aluguel (% da renda)
+                <input
+                  id="percentual"
+                  type="number"
+                  min="0.01"
+                  max="100"
+                  step="0.01"
+                  placeholder="30%"
+                  disabled
+                />
+              </label>
+              <label>
+                Área do imóvel (m²)
+                <input id="area" type="number" min="1" step="any" placeholder="50 m²" />
+              </label>
+            </div>
+            <label>
+              Aluguel máximo (opcional)
+              <input
+                type="text"
+                inputmode="decimal"
+                id="aluguel_max"
+                maxlength="24"
+                placeholder="R$ 1.200,00"
+              />
+            </label>
+            <div class="preview">
+              <svg class="i-calc" aria-hidden="true"><use href="#ico-calc" /></svg>
+              <output id="previa" aria-live="polite"></output>
+            </div>
+            <small id="avisoRenda" class="note">
+              <svg class="i-info" aria-hidden="true"><use href="#ico-info" /></svg>
+              <span>
+                A estimativa cobre 36 cidades e considera só o aluguel, sem condomínio ou outras despesas. O
+                salário fica nesta aba.
+              </span>
+            </small>
+          </details>
+          <details id="filters">
+            <summary>
+              <svg class="i-pin" aria-hidden="true"><use href="#ico-pin" /></svg>
+              Localização e população
+              <svg class="i-chev" aria-hidden="true"><use href="#ico-chev" /></svg>
+            </summary>
+            <label>
+              Estado
+              <select id="state">
+                <option value="">Todos os estados</option>
+              </select>
+            </label>
+            <div class="two">
+              <label>
+                Habitantes mín.
+                <input type="number" min="0" id="pop_min" />
+              </label>
+              <label>
+                Habitantes máx.
+                <input type="number" min="0" id="pop_max" />
+              </label>
+            </div>
+          </details>
+          <details id="clima">
+            <summary>
+              <svg class="i-sun" aria-hidden="true"><use href="#ico-sun" /></svg>
+              Clima
+              <svg class="i-chev" aria-hidden="true"><use href="#ico-chev" /></svg>
+            </summary>
+            <div class="two">
+              <label>
+                Média mín. (°C)
+                <input id="temp_min" type="number" step="any" />
+              </label>
+              <label>
+                Média máx. (°C)
+                <input id="temp_max" type="number" step="any" />
+              </label>
+            </div>
+            <label>
+              Chuva média máxima (mm/dia)
+              <input id="chuva_max" type="number" step="any" min="0" />
+            </label>
+            <small>
+              Jan–nov de 2026. Temperatura em 288 municípios e chuva em 161. Deixe em branco para não filtrar.
+            </small>
+          </details>
+          <details id="servicos">
+            <summary>
+              <svg class="i-shield" aria-hidden="true"><use href="#ico-shield" /></svg>
+              Segurança e serviços
+              <svg class="i-chev" aria-hidden="true"><use href="#ico-chev" /></svg>
+            </summary>
+            <small>
+              Indicadores de 2025. Em cidades pequenas, poucos casos podem alterar bastante a taxa de
+              homicídios.
+            </small>
+            <label>
+              Vítimas de homicídio doloso por 100 mil (máx.)
+              <input type="number" id="homicidios_max" min="0" step="any" />
+            </label>
+            <label>
+              IDEB público dos anos finais (mín.)
+              <input type="number" id="ideb_min" min="0" max="10" step="any" />
+            </label>
+            <label>
+              Leitos SUS por mil habitantes (mín.)
+              <input type="number" id="leitos_min" min="0" step="any" />
+            </label>
+            <label>
+              População com rede de água (mín. %)
+              <input type="number" id="agua_min" min="0" max="100" step="any" />
+            </label>
+          </details>
+          <details id="prioridades">
+            <summary>
+              <svg class="i-tune" aria-hidden="true"><use href="#ico-tune" /></svg>
+              Ajustar prioridades
+              <svg class="i-chev" aria-hidden="true"><use href="#ico-chev" /></svg>
+            </summary>
+            <small>Use pesos de 0 a 5. Zero desativa o critério. Os seis iniciais têm o mesmo peso.</small>
+            <div id="weights"></div>
+            <details>
+              <summary>
+                Mais indicadores
+                <svg class="i-chev" aria-hidden="true"><use href="#ico-chev" /></svg>
+              </summary>
+              <div id="extra"></div>
+            </details>
+          </details>
+          <div class="actions">
+            <button class="primary" type="submit">
+              <svg class="i-search" aria-hidden="true"><use href="#ico-search" /></svg>
+              Buscar cidades
+            </button>
+            <button type="reset">
+              <svg class="i-reset" aria-hidden="true"><use href="#ico-reset" /></svg>
+              Limpar
+            </button>
+          </div>
+        </div>
+      </form>
+      <section id="results" aria-label="Resultados">
+        <div class="resultHead">
+          <div>
+            <h2 id="titulo">Cidades que combinam com seu perfil</h2>
+            <div class="amount">
+              <span id="count" role="status">Buscando cidades…</span>
+              <button aria-label="Ver cobertura da busca" data-dialog="cobertura">
+                <svg class="i-info" aria-hidden="true"><use href="#ico-info" /></svg>
+              </button>
+            </div>
+          </div>
+          <button class="help" data-dialog="como">
+            <svg class="i-info" aria-hidden="true"><use href="#ico-info" /></svg>
+            Como funciona?
+          </button>
+        </div>
+        <div id="chips"></div>
+        <div id="warning" role="alert"></div>
+        <button id="retry" hidden>Tentar novamente</button>
+        <div id="cards"></div>
+        <div id="paginas" hidden>
+          <button id="anterior">
+            <svg class="i-arrow" aria-hidden="true"><use href="#ico-arrow" /></svg>
+            Anterior
+          </button>
+          <span id="pagina"></span>
+          <button id="proxima" class="primary">
+            Próxima
+            <svg class="i-arrow" aria-hidden="true"><use href="#ico-arrow" /></svg>
+          </button>
+        </div>
+        <div class="tools">
+          <label>
+            Por página
+            <select id="tamanho">
+              <option>3</option>
+              <option>10</option>
+              <option>20</option>
+            </select>
+          </label>
+          <button data-dialog="cobertura">Como a seleção foi feita?</button>
+        </div>
+        <small class="legenda">Fotos do Wikimedia Commons. Abra a cidade para ver os créditos.</small>
+      </section>
+    </main>
+    <dialog id="ficha" aria-labelledby="nomeCidade">
+      <h2 id="nomeCidade"></h2>
+      <div id="dadosCidade" aria-live="polite"></div>
+    </dialog>
+    <dialog id="como">
+      <h2>Como funciona?</h2>
+      <p>
+        Para consultar um município, digite o nome em
+        <strong>Buscar uma cidade</strong>
+        no topo e escolha o estado na lista. Os filtros do ranking ficam guardados enquanto você consulta a
+        ficha.
+      </p>
+      <p>
+        Comece sem preencher nada, informe só o salário ou combine limites. Só entram cidades com dados para
+        os limites que você escolher.
+      </p>
+      <p>
+        <strong>Melhores para meu perfil.</strong>
+        Os pesos definem a importância de cada indicador. O modelo procura as notas mais próximas de 100 nos
+        critérios ativos. A compatibilidade mede essa proximidade em pontos.
+      </p>
+      <p>
+        <strong>Todas que atendem aos filtros.</strong>
+        Sem nota, em ordem alfabética ou por menor aluguel quando há um teto.
+      </p>
+      <p>
+        <strong>Parecidas com outra cidade.</strong>
+        A referência é a cidade selecionada, mesmo nos critérios em que tem nota baixa.
+      </p>
+      <p>
+        O limite de aluguel usa 30% do salário por padrão. Se houver um teto manual menor, ele prevalece. A
+        área padrão é 50 m². O saldo desconta apenas o aluguel.
+      </p>
+    </dialog>
+    <dialog id="dados">
+      <h2>Dados e cobertura</h2>
+      <p>
+        O IBGE fornece a base territorial de 5.571 municípios. A comparação usa os registros disponíveis em
+        cada fonte.
+      </p>
+      <p>
+        População, segurança, saúde, educação, emprego, saneamento e internet usam dados de 2025 do IBGE, VDE,
+        CNES, Inep, Novo Caged, SINISA e Anatel.
+      </p>
+      <p>
+        O clima considera estações do INMET de janeiro a novembro de 2026. O FipeZAP fornece valores médios de
+        locação residencial de novembro de 2026 para 36 cidades.
+      </p>
+      <p>
+        As fotos do Wikimedia Commons são associadas aos municípios pelo código IBGE. Algumas são carregadas
+        pela internet. Sem foto disponível, o cartão exibe um marcador de localização. As imagens podem ser de
+        outros anos. O traço indica informação ausente.
+      </p>
+      <div id="fontes" class="scroll"></div>
+    </dialog>
+    <dialog id="sobre">
+      <h2>Onde devo morar?</h2>
+      <p>
+        Ferramenta de comparação municipal desenvolvida por Maykon Willian Dias. Este projeto usa Pandas e
+        busca de vizinhos mais próximos para sugerir cidades com base nas suas escolhas.
+      </p>
+      <p>
+        O salário informado permanece no navegador. A busca usa o teto de aluguel calculado e os filtros escolhidos. As sugestões são um ponto de
+        partida para avaliar as condições de cada bairro e o orçamento completo.
+      </p>
+    </dialog>
+    <dialog id="cobertura">
+      <h2>Como a seleção foi feita?</h2>
+      <p id="status"></p>
+      <div id="steps" class="scroll"></div>
+      <p id="metodo">
+        Cada critério com peso exige dados disponíveis. Empates seguem a ordem do código IBGE. A nota de
+        proximidade não mede a probabilidade de satisfação.
+      </p>
+    </dialog>
+  </body>
+</html>

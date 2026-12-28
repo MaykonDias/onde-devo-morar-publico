@@ -1,0 +1,10 @@
+pandas>=2.2
+numpy
+odfpy
+openpyxl>=3.1.5
+pyshp>=3.0
+python-calamine>=0.3.0
+matplotlib>=3.8
+ipykernel
+Jinja2
+scikit-learn>=1.6
